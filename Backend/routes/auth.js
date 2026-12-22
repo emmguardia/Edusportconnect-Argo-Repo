@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { randomBytes } from 'crypto';
 import { getPool } from '../config/database.js';
-import { requireAdmin } from '../middleware/auth.js';
+import { requireAdmin, passwordTag } from '../middleware/auth.js';
 import { loginLimiter } from '../config/security.js';
 
 const router = Router();
@@ -43,7 +43,7 @@ router.post('/login', loginLimiter, async (req, res) => {
   }
 
   const token = jwt.sign(
-    { id: admin.id, email: admin.email, name: admin.name },
+    { id: admin.id, email: admin.email, name: admin.name, pwd: passwordTag(admin.password) },
     process.env.JWT_SECRET,
     { expiresIn: '7d' }
   );

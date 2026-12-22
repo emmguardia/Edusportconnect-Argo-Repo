@@ -141,9 +141,14 @@ router.put('/:id', async (req, res) => {
   if (imageError) return res.status(400).json({ error: imageError });
 
   // Images à conserver (ids envoyés par le client)
-  const keepIds = parsed.data.keep_images
-    ? JSON.parse(parsed.data.keep_images).map(Number)
-    : existing.images.map(i => i.id);
+  let keepIds = existing.images.map(i => i.id);
+  if (parsed.data.keep_images) {
+    try {
+      keepIds = JSON.parse(parsed.data.keep_images).map(Number);
+    } catch {
+      return res.status(400).json({ error: 'Liste d\'images invalide' });
+    }
+  }
 
   // Contrôles AVANT toute suppression : une requête refusée ne doit rien effacer
   const keptCount = keepIds.filter(id => existing.images.some(i => i.id === id)).length;

@@ -14,6 +14,13 @@ const contactSchema = z.object({
   message: z.string().min(10).max(3000).trim(),
 });
 
+/**
+ * Un nom qui contient un lien ou une adresse sert à faire passer du spam dans
+ * l'accusé de réception, envoyé à une adresse que n'importe qui peut saisir.
+ */
+const isPlainName = (name) => typeof name === 'string' && name.length <= 100
+  && !/[/:<>@\r\n]|\.\p{L}{2,}(\s|$)/u.test(name);
+
 /* ── POST /api/contact ─────────────────────────────────────────────── */
 router.post('/', contactLimiter, async (req, res) => {
   const parsed = contactSchema.safeParse(req.body);
@@ -35,7 +42,7 @@ router.post('/', contactLimiter, async (req, res) => {
   // Envoi des deux emails — on ne bloque pas la réponse en cas d'échec mail
   try {
     await Promise.all([
-      sendContactConfirmation({ name, email }),
+      isPlainName(name) && sendContactConfirmation({ name, email }),
       sendAdminNotification({ name, email, subject, message }),
     ]);
   } catch (err) {
