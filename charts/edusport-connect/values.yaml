@@ -17,7 +17,7 @@ ingress:
 
 # ── Frontend (nginx) ──────────────────────────────────────────────────────────
 frontend:
-  image: ghcr.io/emmguardia/edusport-connect-front@sha256:c61a434cc4ca08fbe29b32b20934d270b96ff813f036907f93726b9256e37ad2
+  image: ghcr.io/emmguardia/edusport-connect-front@sha256:ace8ea8891f8dd225c35532b31152b0456ac8e67d29ddca75299e6d942c3989d
   imagePullPolicy: IfNotPresent
   replicas: 2
   strategy:
@@ -42,7 +42,7 @@ frontend:
 # ── Backend (Node.js) ─────────────────────────────────────────────────────────
 backend:
   # L'image sera pinnée par la CI après le premier build
-  image: ghcr.io/emmguardia/edusport-connect-back@sha256:6c55a911987a1b8308a34473dc527c4d23d97b747687712f81c058ee423cb43e
+  image: ghcr.io/emmguardia/edusport-connect-back@sha256:630e2aea90fc7ad5d4c33d084a40a770c713e362e42c130edefa6b24b92e6a48
   imagePullPolicy: IfNotPresent
   replicas: 1
   port: 3000
